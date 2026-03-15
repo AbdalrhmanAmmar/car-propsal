@@ -1,0 +1,3271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>منصة قطع الغيار — عرض النظام الشامل</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --bg: #07080c;
+        --bg2: #0d0f16;
+        --bg3: #13161f;
+        --bg4: #1a1d28;
+        --blue: #2563eb;
+        --blue-l: #60a5fa;
+        --teal: #0d9488;
+        --teal-l: #2dd4bf;
+        --orange: #ea580c;
+        --orange-l: #fb923c;
+        --purple: #7c3aed;
+        --purple-l: #a78bfa;
+        --green: #16a34a;
+        --green-l: #4ade80;
+        --yellow: #ca8a04;
+        --yellow-l: #fde047;
+        --red: #dc2626;
+        --red-l: #f87171;
+        --text: #f1f5f9;
+        --muted: #64748b;
+        --border: rgba(255, 255, 255, 0.07);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Cairo", sans-serif;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      /* NOISE */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+      .bebas {
+        font-family: "Bebas Neue", sans-serif;
+        letter-spacing: 0.04em;
+      }
+
+      /* GRID LINES BG */
+      .grid-bg {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+
+      /* CARDS */
+      .card {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        transition:
+          border-color 0.3s,
+          transform 0.3s,
+          box-shadow 0.3s;
+        position: relative;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      }
+
+      /* GLOWS */
+      .glow-blue {
+        box-shadow: 0 0 40px rgba(37, 99, 235, 0.12);
+      }
+      .glow-teal {
+        box-shadow: 0 0 40px rgba(13, 148, 136, 0.12);
+      }
+      .glow-orange {
+        box-shadow: 0 0 40px rgba(234, 88, 12, 0.12);
+      }
+      .glow-purple {
+        box-shadow: 0 0 40px rgba(124, 58, 237, 0.12);
+      }
+
+      /* TAGS */
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.2rem 0.7rem;
+        border-radius: 100px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        border: 1px solid;
+        white-space: nowrap;
+      }
+      .t-blue {
+        background: rgba(37, 99, 235, 0.1);
+        border-color: rgba(96, 165, 250, 0.3);
+        color: var(--blue-l);
+      }
+      .t-teal {
+        background: rgba(13, 148, 136, 0.1);
+        border-color: rgba(45, 212, 191, 0.3);
+        color: var(--teal-l);
+      }
+      .t-orange {
+        background: rgba(234, 88, 12, 0.1);
+        border-color: rgba(251, 146, 60, 0.3);
+        color: var(--orange-l);
+      }
+      .t-purple {
+        background: rgba(124, 58, 237, 0.1);
+        border-color: rgba(167, 139, 250, 0.3);
+        color: var(--purple-l);
+      }
+      .t-green {
+        background: rgba(22, 163, 74, 0.1);
+        border-color: rgba(74, 222, 128, 0.3);
+        color: var(--green-l);
+      }
+      .t-yellow {
+        background: rgba(202, 138, 4, 0.1);
+        border-color: rgba(253, 224, 71, 0.3);
+        color: var(--yellow-l);
+      }
+      .t-red {
+        background: rgba(220, 38, 38, 0.1);
+        border-color: rgba(248, 113, 113, 0.3);
+        color: var(--red-l);
+      }
+
+      /* SECTION LABEL */
+      .sec-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--blue-l);
+        margin-bottom: 0.6rem;
+        opacity: 0.85;
+      }
+      .sec-line {
+        width: 56px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--blue), transparent);
+        border-radius: 2px;
+        margin-bottom: 1rem;
+      }
+
+      /* FEATURE ITEM */
+      .fi {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.65rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      }
+      .fi:last-child {
+        border-bottom: none;
+      }
+      .fi-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--blue);
+        margin-top: 0.45rem;
+        flex-shrink: 0;
+        box-shadow: 0 0 8px rgba(37, 99, 235, 0.6);
+      }
+
+      /* ICON BOX */
+      .ib {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+      }
+
+      /* STEP */
+      .step-wrap {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        position: relative;
+      }
+      .step-wrap:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 1.15rem;
+        top: 2.8rem;
+        width: 2px;
+        height: calc(100% - 0.8rem);
+        background: linear-gradient(180deg, rgba(37, 99, 235, 0.4), rgba(37, 99, 235, 0.04));
+      }
+      .step-num {
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 50%;
+        flex-shrink: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid rgba(37, 99, 235, 0.45);
+        background: rgba(37, 99, 235, 0.1);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--blue-l);
+      }
+
+      /* STAT */
+      .stat {
+        background: var(--bg4);
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 1.1rem;
+        text-align: center;
+        transition: all 0.3s;
+      }
+      .stat:hover {
+        border-color: rgba(37, 99, 235, 0.25);
+        background: var(--bg3);
+      }
+
+      /* TABLE */
+      .dtable th {
+        background: rgba(37, 99, 235, 0.07);
+        color: var(--blue-l);
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.7rem 1rem;
+        text-align: right;
+        border-bottom: 1px solid rgba(37, 99, 235, 0.15);
+      }
+      .dtable td {
+        padding: 0.65rem 1rem;
+        font-size: 0.83rem;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+      }
+      .dtable tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text);
+      }
+
+      /* PHASE BADGE */
+      .phase-badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        padding: 0.25rem 0.6rem;
+        border-radius: 6px;
+      }
+      .ph1 {
+        background: rgba(22, 163, 74, 0.15);
+        color: var(--green-l);
+        border: 1px solid rgba(74, 222, 128, 0.25);
+      }
+      .ph2 {
+        background: rgba(37, 99, 235, 0.15);
+        color: var(--blue-l);
+        border: 1px solid rgba(96, 165, 250, 0.25);
+      }
+      .ph3 {
+        background: rgba(124, 58, 237, 0.15);
+        color: var(--purple-l);
+        border: 1px solid rgba(167, 139, 250, 0.25);
+      }
+
+      /* TIMELINE */
+      .tl-item {
+        display: flex;
+        gap: 1.5rem;
+        align-items: flex-start;
+        position: relative;
+      }
+      .tl-item:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 1.1rem;
+        top: 3rem;
+        width: 2px;
+        height: calc(100% - 1.5rem);
+        background: linear-gradient(180deg, rgba(37, 99, 235, 0.3), transparent);
+      }
+      .tl-dot {
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 50%;
+        flex-shrink: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+      }
+
+      /* PULSE */
+      @keyframes pulse-ring {
+        0% {
+          transform: scale(1);
+          opacity: 0.9;
+        }
+        100% {
+          transform: scale(2.8);
+          opacity: 0;
+        }
+      }
+      .live-dot {
+        position: relative;
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--green-l);
+      }
+      .live-dot::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: var(--green-l);
+        animation: pulse-ring 1.6s ease infinite;
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .a1 {
+        animation: fadeUp 0.8s ease forwards;
+      }
+      .a2 {
+        animation: fadeUp 0.8s 0.12s ease forwards;
+        opacity: 0;
+      }
+      .a3 {
+        animation: fadeUp 0.8s 0.24s ease forwards;
+        opacity: 0;
+      }
+      .a4 {
+        animation: fadeUp 0.8s 0.36s ease forwards;
+        opacity: 0;
+      }
+      .a5 {
+        animation: fadeUp 0.8s 0.48s ease forwards;
+        opacity: 0;
+      }
+
+      /* HERO GRADIENT */
+      .hero-bg {
+        background:
+          radial-gradient(ellipse 70% 55% at 50% -5%, rgba(37, 99, 235, 0.14) 0%, transparent 70%),
+          radial-gradient(ellipse 35% 35% at 90% 70%, rgba(13, 148, 136, 0.07) 0%, transparent 60%),
+          var(--bg);
+      }
+
+      /* DIVIDER */
+      .hdiv {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.25), transparent);
+      }
+
+      /* SCROLLBAR */
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg2);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(37, 99, 235, 0.35);
+        border-radius: 3px;
+      }
+
+      /* COMPARISON TABLE */
+      .cmp th {
+        background: rgba(124, 58, 237, 0.08);
+        color: var(--purple-l);
+      }
+      .cmp td {
+        color: var(--muted);
+      }
+      .cmp .yes {
+        color: var(--green-l);
+        font-weight: 700;
+      }
+      .cmp .no {
+        color: var(--muted);
+        opacity: 0.45;
+      }
+
+      /* MEDIA */
+      @media (max-width: 700px) {
+        .two-col {
+          grid-template-columns: 1fr !important;
+        }
+        .three-col {
+          grid-template-columns: 1fr !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="grid-bg">
+    <!-- ═══════════════════════════════════════════════════════════ HERO -->
+    <section
+      class="hero-bg"
+      style="
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      "
+    >
+      <!-- decorative rings -->
+      <div
+        style="
+          position: absolute;
+          top: -15%;
+          right: -8%;
+          width: 650px;
+          height: 650px;
+          border-radius: 50%;
+          border: 1px solid rgba(37, 99, 235, 0.07);
+          pointer-events: none;
+        "
+      ></div>
+      <div
+        style="
+          position: absolute;
+          top: -10%;
+          right: -3%;
+          width: 430px;
+          height: 430px;
+          border-radius: 50%;
+          border: 1px solid rgba(37, 99, 235, 0.1);
+          pointer-events: none;
+        "
+      ></div>
+      <div
+        style="
+          position: absolute;
+          bottom: -20%;
+          left: -12%;
+          width: 500px;
+          height: 500px;
+          border-radius: 50%;
+          border: 1px solid rgba(13, 148, 136, 0.05);
+          pointer-events: none;
+        "
+      ></div>
+
+      <div
+        style="
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 4rem 2rem;
+          width: 100%;
+          position: relative;
+          z-index: 1;
+        "
+      >
+        <!-- top bar -->
+        <div
+          class="a1"
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 1rem">
+            <div
+              style="
+                width: 50px;
+                height: 50px;
+                background: linear-gradient(135deg, var(--blue), var(--teal));
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+              "
+            >
+              ⚙️
+            </div>
+            <div>
+              <div style="font-weight: 900; font-size: 1.05rem">AUTOPARTS PLATFORM</div>
+              <div
+                class="mono"
+                style="font-size: 0.62rem; color: var(--muted); letter-spacing: 0.1em"
+              >
+                INTEGRATED DIGITAL ECOSYSTEM
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.6rem">
+            <div class="live-dot"></div>
+            <span class="mono" style="font-size: 0.72rem; color: var(--muted)"
+              >Proposal v1.0 — 2025</span
+            >
+          </div>
+        </div>
+
+        <!-- headline -->
+        <div class="a2" style="margin-bottom: 1.75rem">
+          <div class="sec-label">عرض النظام الشامل — System Proposal</div>
+          <h1
+            class="bebas"
+            style="font-size: clamp(3.5rem, 9vw, 7.5rem); line-height: 0.92; color: var(--text)"
+          >
+            منصة رقمية<br />
+            <span style="-webkit-text-stroke: 1.5px var(--blue-l); color: transparent">متكاملة</span
+            ><br />
+            قابلة للتوسع
+          </h1>
+        </div>
+
+        <div class="a3" style="max-width: 620px; margin-bottom: 3rem">
+          <p style="font-size: 1.1rem; color: var(--muted); line-height: 1.85">
+            نظام شامل يبدأ بـ
+            <span style="color: var(--text); font-weight: 700">إدارة العملاء والإشعارات</span>،
+            ويتطور تدريجياً ليصبح
+            <span style="color: var(--text); font-weight: 700">متجراً إلكترونياً</span> و<span
+              style="color: var(--text); font-weight: 700"
+              >محفظة مالية</span
+            >
+            متخصصة في قطاع قطع غيار السيارات — مبني على بنية مرنة تضمن التوسع بدون إعادة بناء من
+            الصفر.
+          </p>
+        </div>
+
+        <!-- key numbers -->
+        <div
+          class="a4"
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            max-width: 680px;
+            margin-bottom: 3.5rem;
+          "
+        >
+          <div class="stat">
+            <div class="bebas" style="font-size: 2.6rem; color: var(--blue-l); line-height: 1">
+              10
+            </div>
+            <div style="font-size: 0.78rem; color: var(--muted)">وحدات رئيسية</div>
+          </div>
+          <div class="stat">
+            <div class="bebas" style="font-size: 2.6rem; color: var(--teal-l); line-height: 1">
+              3
+            </div>
+            <div style="font-size: 0.78rem; color: var(--muted)">مراحل تطوير</div>
+          </div>
+          <div class="stat">
+            <div class="bebas" style="font-size: 2.6rem; color: var(--orange-l); line-height: 1">
+              5
+            </div>
+            <div style="font-size: 0.78rem; color: var(--muted)">أنواع مستخدمين</div>
+          </div>
+          <div class="stat">
+            <div class="bebas" style="font-size: 2.6rem; color: var(--purple-l); line-height: 1">
+              ∞
+            </div>
+            <div style="font-size: 0.78rem; color: var(--muted)">قابل للتوسع</div>
+          </div>
+        </div>
+
+        <!-- phase tags -->
+        <div class="a5" style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap">
+          <span style="font-size: 0.78rem; color: var(--muted)">مراحل المشروع:</span>
+          <span class="tag t-green">✅ المرحلة الأولى — التأسيس</span>
+          <span class="tag t-blue">🚀 المرحلة الثانية — التوسع</span>
+          <span class="tag t-purple">💎 المرحلة الثالثة — المحفظة والذكاء</span>
+        </div>
+      </div>
+
+      <!-- scroll hint -->
+      <div
+        style="
+          position: absolute;
+          bottom: 2rem;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.5rem;
+          opacity: 0.3;
+        "
+      >
+        <div class="mono" style="font-size: 0.62rem; letter-spacing: 0.15em">SCROLL</div>
+        <div
+          style="
+            width: 1px;
+            height: 36px;
+            background: linear-gradient(180deg, var(--blue-l), transparent);
+          "
+        ></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════ VISION MAP -->
+    <section style="background: var(--bg2); padding: 6rem 0">
+      <div class="hdiv" style="margin-bottom: 0"></div>
+      <div style="max-width: 1280px; margin: 0 auto; padding: 0 2rem">
+        <div style="margin-bottom: 3.5rem; padding-top: 5rem">
+          <div class="sec-label">00 — خارطة الرؤية</div>
+          <div class="sec-line"></div>
+          <h2 class="bebas" style="font-size: 3rem; color: var(--text)">Project Vision Map</h2>
+          <p style="color: var(--muted); max-width: 640px; margin-top: 0.75rem; line-height: 1.8">
+            المشروع مُصمَّم على ثلاث مراحل متتالية، كل مرحلة تبني على السابقة بدون أي إعادة هيكلة.
+          </p>
+        </div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+          "
+          class="three-col"
+        >
+          <!-- Phase 1 -->
+          <div class="card" style="border-color: rgba(22, 163, 74, 0.18); padding: 2rem">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem">
+              <div
+                class="ib"
+                style="
+                  background: rgba(22, 163, 74, 0.12);
+                  border: 1px solid rgba(74, 222, 128, 0.2);
+                  font-size: 1.4rem;
+                "
+              >
+                🌱
+              </div>
+              <div>
+                <div class="phase-badge ph1" style="margin-bottom: 0.3rem">PHASE 01</div>
+                <div style="font-weight: 800; font-size: 1rem">التأسيس والانطلاق</div>
+              </div>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--green-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">نظام إشعارات واتساب وSMS</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--green-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)"
+                >الاستعلام عن الحساب عبر واتساب</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--green-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">ربط النظام المحاسبي</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--green-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">تسجيل وتوثيق المستخدمين</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--green-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)"
+                >لوحة تسويق وإدارة رسائل جماعية</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--green-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">نظام الشحن والمناديب</span>
+            </div>
+            <div
+              style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border)"
+            ></div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="card" style="border-color: rgba(37, 99, 235, 0.18); padding: 2rem">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem">
+              <div
+                class="ib"
+                style="
+                  background: rgba(37, 99, 235, 0.12);
+                  border: 1px solid rgba(96, 165, 250, 0.2);
+                  font-size: 1.4rem;
+                "
+              >
+                🚀
+              </div>
+              <div>
+                <div class="phase-badge ph2" style="margin-bottom: 0.3rem">PHASE 02</div>
+                <div style="font-weight: 800; font-size: 1rem">المتجر الإلكتروني</div>
+              </div>
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">متجر قطع غيار السيارات</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">بحث بـ VIN (رقم الشاصي)</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)"
+                >تصنيف القطع (أصلي / تجاري / اقتصادي)</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)"
+                >عروض وتخفيضات مخصصة للسيارة</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)"
+                >حسابات المهندسين ومتابعة عملائهم</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">لوحة تحكم متقدمة للمنتجات</span>
+            </div>
+            <div
+              style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border)"
+            ></div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="card" style="border-color: rgba(124, 58, 237, 0.18); padding: 2rem">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem">
+              <div
+                class="ib"
+                style="
+                  background: rgba(124, 58, 237, 0.12);
+                  border: 1px solid rgba(167, 139, 250, 0.2);
+                  font-size: 1.4rem;
+                "
+              >
+                💎
+              </div>
+              <div>
+                <div class="phase-badge ph3" style="margin-bottom: 0.3rem">PHASE 03</div>
+                <div style="font-weight: 800; font-size: 1rem">المحفظة المالية</div>
+              </div>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--purple-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">محفظة مالية داخلية</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--purple-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)"
+                >الدفع الإلكتروني داخل التطبيق</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--purple-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">استقبال وإرسال الحوالات</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--purple-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">تسديد المدفوعات</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--purple-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)"
+                >الشراء بالتقسيط عبر التمويل</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--purple-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)"
+                >تكامل مع البنوك وجهات التمويل</span
+              >
+            </div>
+            <div
+              style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border)"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════ MODULE 1: NOTIFICATIONS -->
+    <section style="max-width: 1280px; margin: 0 auto; padding: 6rem 2rem">
+      <div style="margin-bottom: 3.5rem">
+        <div class="sec-label">01 — الوحدة الأولى</div>
+        <div class="sec-line"></div>
+        <h2 class="bebas" style="font-size: 2.8rem">نظام الإشعارات الذكية</h2>
+        <p style="color: var(--muted); margin-top: 0.5rem; max-width: 600px; line-height: 1.8">
+          إشعار تلقائي فوري لكل عملية مالية عبر قنوات متعددة مرتبطة مباشرة بقاعدة البيانات والنظام
+          المحاسبي.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem" class="two-col">
+        <!-- Channels -->
+        <div class="card" style="padding: 2rem">
+          <h3 style="font-weight: 700; font-size: 1rem; margin-bottom: 1.5rem; color: var(--text)">
+            📡 قنوات الإشعارات
+          </h3>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem">
+            <div
+              style="
+                background: var(--bg4);
+                border-radius: 12px;
+                padding: 1.25rem;
+                border: 1px solid rgba(37, 213, 74, 0.1);
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+              "
+            >
+              <div style="font-size: 1.8rem">💬</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem">WhatsApp Business API</div>
+                <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem">
+                  إشعارات فورية عبر واتساب مع قوالب رسمية معتمدة
+                </div>
+              </div>
+              <span class="tag t-green" style="margin-right: auto">مباشر</span>
+            </div>
+
+            <div
+              style="
+                background: var(--bg4);
+                border-radius: 12px;
+                padding: 1.25rem;
+                border: 1px solid rgba(37, 99, 235, 0.1);
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+              "
+            >
+              <div style="font-size: 1.8rem">📱</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem">SMS Gateway</div>
+                <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem">
+                  رسائل SMS لضمان الوصول حتى بدون إنترنت
+                </div>
+              </div>
+              <span class="tag t-blue" style="margin-right: auto">احتياطي</span>
+            </div>
+
+            <div
+              style="
+                background: var(--bg4);
+                border-radius: 12px;
+                padding: 1.25rem;
+                border: 1px solid rgba(234, 88, 12, 0.1);
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+              "
+            >
+              <div style="font-size: 1.8rem">🔔</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem">Push Notification</div>
+                <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem">
+                  إشعار التطبيق المدمج للمستخدمين المسجلين
+                </div>
+              </div>
+              <span class="tag t-orange" style="margin-right: auto">مستقبلاً</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Triggers -->
+        <div class="card" style="padding: 2rem">
+          <h3 style="font-weight: 700; font-size: 1rem; margin-bottom: 1.5rem">
+            ⚡ الأحداث المُشغِّلة للإشعارات
+          </h3>
+          <div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">إضافة رصيد جديد للحساب</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">عملية شراء أو طلب جديد</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">تسوية حساب</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">أي حركة مالية في الحساب</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">تحديث حالة الشحنة</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">اعتماد طلب أو رفضه</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">انتهاء صلاحية عرض خاص</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.85rem; color: var(--muted)">تذكيرات ديون أو مستحقات</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════ MODULE 2: WHATSAPP BOT -->
+    <section style="background: var(--bg2); padding: 6rem 0">
+      <div class="hdiv"></div>
+      <div style="max-width: 1280px; margin: 0 auto; padding: 5rem 2rem 0">
+        <div style="margin-bottom: 3.5rem">
+          <div class="sec-label">02 — الوحدة الثانية</div>
+          <div class="sec-line"></div>
+          <h2 class="bebas" style="font-size: 2.8rem">نظام الاستعلام عبر واتساب</h2>
+          <p style="color: var(--muted); margin-top: 0.5rem; max-width: 600px; line-height: 1.8">
+            بوت واتساب ذكي مرتبط بقاعدة البيانات يمكّن العميل من الاستعلام عن حسابه بنظام قوائم
+            رقمية بسيطة دون الحاجة لدخول التطبيق.
+          </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem" class="two-col">
+          <!-- Menu mockup -->
+          <div class="card" style="padding: 2rem; border-color: rgba(37, 213, 74, 0.1)">
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.5rem">
+              <span style="font-size: 1.1rem">💬</span>
+              <span style="font-weight: 700">قائمة الاستعلام التفاعلية</span>
+            </div>
+
+            <!-- Chat bubble mockup -->
+            <div
+              style="
+                background: var(--bg4);
+                border-radius: 14px;
+                padding: 1.5rem;
+                border: 1px solid var(--border);
+              "
+            >
+              <div
+                style="
+                  font-size: 0.78rem;
+                  color: var(--muted);
+                  margin-bottom: 0.75rem;
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                "
+              >
+                📱 Bot Response Simulation
+              </div>
+
+              <div
+                style="
+                  background: rgba(22, 163, 74, 0.08);
+                  border: 1px solid rgba(74, 222, 128, 0.15);
+                  border-radius: 10px;
+                  padding: 1rem;
+                  margin-bottom: 1rem;
+                "
+              >
+                <div
+                  style="
+                    font-size: 0.88rem;
+                    font-weight: 600;
+                    color: var(--green-l);
+                    margin-bottom: 0.5rem;
+                  "
+                >
+                  مرحباً بك في نظام الاستعلام 👋
+                </div>
+                <div style="font-size: 0.82rem; color: var(--muted); line-height: 1.7">
+                  أرسل الرقم المناسب لاختيارك:<br />
+                  <span style="color: var(--text)">1️⃣</span> رصيدي الحالي<br />
+                  <span style="color: var(--text)">2️⃣</span> كشف حساب أسبوعي<br />
+                  <span style="color: var(--text)">3️⃣</span> كشف حساب كامل<br />
+                  <span style="color: var(--text)">4️⃣</span> حالة آخر طلب شحن<br />
+                  <span style="color: var(--text)">5️⃣</span> طلب التواصل مع خدمة العملاء<br />
+                  <span style="color: var(--text)">0️⃣</span> إلغاء / رجوع
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-start">
+                <div
+                  style="
+                    background: rgba(37, 99, 235, 0.1);
+                    border: 1px solid rgba(96, 165, 250, 0.2);
+                    border-radius: 10px;
+                    padding: 0.75rem 1rem;
+                    font-size: 0.82rem;
+                    color: var(--blue-l);
+                  "
+                >
+                  ← العميل يرسل: <strong>1</strong>
+                </div>
+              </div>
+
+              <div
+                style="
+                  background: rgba(22, 163, 74, 0.08);
+                  border: 1px solid rgba(74, 222, 128, 0.15);
+                  border-radius: 10px;
+                  padding: 1rem;
+                  margin-top: 0.75rem;
+                "
+              >
+                <div style="font-size: 0.85rem; color: var(--green-l); font-weight: 600">
+                  ✅ رصيدك الحالي:
+                </div>
+                <div class="mono" style="font-size: 1.1rem; color: var(--text); margin-top: 0.4rem">
+                  4,250.00 ريال
+                </div>
+                <div style="font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem">
+                  آخر تحديث: منذ لحظات
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Features -->
+          <div style="display: flex; flex-direction: column; gap: 1.25rem">
+            <div class="card" style="padding: 1.5rem">
+              <div
+                style="
+                  font-weight: 700;
+                  margin-bottom: 0.75rem;
+                  display: flex;
+                  align-items: center;
+                  gap: 0.5rem;
+                "
+              >
+                <span>🔗</span> ربط مباشر بقاعدة البيانات
+              </div>
+              <p style="font-size: 0.83rem; color: var(--muted); line-height: 1.7">
+                كل رد من البوت مسحوب لحظياً من قاعدة البيانات — لا توجد بيانات مؤقتة أو محذوفة.
+              </p>
+            </div>
+            <div class="card" style="padding: 1.5rem">
+              <div
+                style="
+                  font-weight: 700;
+                  margin-bottom: 0.75rem;
+                  display: flex;
+                  align-items: center;
+                  gap: 0.5rem;
+                "
+              >
+                <span>🔒</span> تحقق الهوية التلقائي
+              </div>
+              <p style="font-size: 0.83rem; color: var(--muted); line-height: 1.7">
+                ربط رقم الواتساب بحساب العميل — البوت يتعرف على العميل تلقائياً ويجيب على
+                استعلاماته.
+              </p>
+            </div>
+            <div class="card" style="padding: 1.5rem">
+              <div
+                style="
+                  font-weight: 700;
+                  margin-bottom: 0.75rem;
+                  display: flex;
+                  align-items: center;
+                  gap: 0.5rem;
+                "
+              >
+                <span>📊</span> كشف حساب PDF
+              </div>
+              <p style="font-size: 0.83rem; color: var(--muted); line-height: 1.7">
+                إرسال كشف الحساب كمستند PDF جاهز مباشرة داخل محادثة الواتساب.
+              </p>
+            </div>
+            <div class="card" style="padding: 1.5rem">
+              <div
+                style="
+                  font-weight: 700;
+                  margin-bottom: 0.75rem;
+                  display: flex;
+                  align-items: center;
+                  gap: 0.5rem;
+                "
+              >
+                <span>🌐</span> تحويل إلى موظف بشري
+              </div>
+              <p style="font-size: 0.83rem; color: var(--muted); line-height: 1.7">
+                عند الحاجة يمكن تحويل المحادثة تلقائياً إلى موظف خدمة عملاء حقيقي.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ MODULE 3: ACCOUNTING INTEGRATION -->
+    <section style="max-width: 1280px; margin: 0 auto; padding: 6rem 2rem">
+      <div style="margin-bottom: 3.5rem">
+        <div class="sec-label">03 — الوحدة الثالثة</div>
+        <div class="sec-line"></div>
+        <h2 class="bebas" style="font-size: 2.8rem">الربط مع النظام المحاسبي</h2>
+      </div>
+
+      <div
+        style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem"
+        class="two-col"
+      >
+        <div class="card" style="padding: 2rem">
+          <h3 style="font-weight: 700; margin-bottom: 1.5rem; font-size: 1rem">🔄 آلية التكامل</h3>
+          <div style="display: flex; flex-direction: column; gap: 1rem">
+            <div class="step-wrap">
+              <div class="step-num">01</div>
+              <div style="padding-bottom: 1.5rem">
+                <div style="font-weight: 600; font-size: 0.9rem">عملية مالية في المحاسبة</div>
+                <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem">
+                  تسجيل فاتورة / دفعة / تسوية في برنامج المحاسبة
+                </div>
+              </div>
+            </div>
+            <div class="step-wrap">
+              <div class="step-num">02</div>
+              <div style="padding-bottom: 1.5rem">
+                <div style="font-weight: 600; font-size: 0.9rem">API Webhook يُشعر النظام</div>
+                <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem">
+                  النظام يستقبل البيانات تلقائياً في أجزاء من الثانية
+                </div>
+              </div>
+            </div>
+            <div class="step-wrap">
+              <div class="step-num">03</div>
+              <div style="padding-bottom: 1.5rem">
+                <div style="font-weight: 600; font-size: 0.9rem">تحديث قاعدة البيانات</div>
+                <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem">
+                  تحديث حساب العميل ورصيده فوراً
+                </div>
+              </div>
+            </div>
+            <div class="step-wrap">
+              <div
+                class="step-num"
+                style="background: rgba(13, 148, 136, 0.15); border-color: var(--teal)"
+              >
+                ✓
+              </div>
+              <div>
+                <div style="font-weight: 600; font-size: 0.9rem; color: var(--teal-l)">
+                  إشعار تلقائي للعميل
+                </div>
+                <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem">
+                  واتساب + SMS في نفس اللحظة
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 2rem">
+          <h3 style="font-weight: 700; margin-bottom: 1.5rem; font-size: 1rem">
+            💡 أنظمة محاسبة مقترحة للتكامل
+          </h3>
+          <div style="overflow-x: auto">
+            <table class="dtable" style="width: 100%; border-collapse: collapse; min-width: 300px">
+              <thead>
+                <tr>
+                  <th>النظام</th>
+                  <th>API</th>
+                  <th>التوصية</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="color: var(--text); font-weight: 600">Odoo</td>
+                  <td><span class="tag t-green" style="font-size: 0.68rem">✓ مدعوم</span></td>
+                  <td style="font-size: 0.8rem; color: var(--green-l)">⭐ الأفضل</td>
+                </tr>
+                <tr>
+                  <td style="color: var(--text); font-weight: 600">QuickBooks</td>
+                  <td><span class="tag t-green" style="font-size: 0.68rem">✓ مدعوم</span></td>
+                  <td style="font-size: 0.8rem; color: var(--blue-l)">جيد</td>
+                </tr>
+                <tr>
+                  <td style="color: var(--text); font-weight: 600">نظامك الحالي</td>
+                  <td><span class="tag t-orange" style="font-size: 0.68rem">Custom API</span></td>
+                  <td style="font-size: 0.8rem; color: var(--orange-l)">حسب الدراسة</td>
+                </tr>
+                <tr>
+                  <td style="color: var(--text); font-weight: 600">نظام مخصص</td>
+                  <td><span class="tag t-blue" style="font-size: 0.68rem">REST API</span></td>
+                  <td style="font-size: 0.8rem; color: var(--blue-l)">خيار مستقل</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div
+            style="
+              margin-top: 1.5rem;
+              background: rgba(13, 148, 136, 0.07);
+              border: 1px solid rgba(45, 212, 191, 0.15);
+              border-radius: 10px;
+              padding: 1rem;
+            "
+          >
+            <div style="font-size: 0.82rem; color: var(--teal-l); font-weight: 600">💡 توصية</div>
+            <div
+              style="font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; line-height: 1.6"
+            >
+              سيتم مراجعة النظام المحاسبي الحالي لتحديد أفضل طريقة ربط، مع إمكانية التحول لـ Odoo
+              إذا لم يدعم الربط التلقائي.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ MODULE 4: USER SYSTEM -->
+    <section style="background: var(--bg2); padding: 6rem 0">
+      <div class="hdiv"></div>
+      <div style="max-width: 1280px; margin: 0 auto; padding: 5rem 2rem 0">
+        <div style="margin-bottom: 3.5rem">
+          <div class="sec-label">04 — الوحدة الرابعة</div>
+          <div class="sec-line"></div>
+          <h2 class="bebas" style="font-size: 2.8rem">نظام المستخدمين والحسابات</h2>
+        </div>
+
+        <!-- User types grid -->
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+          "
+        >
+          <div class="card" style="padding: 1.5rem; text-align: center">
+            <div style="font-size: 2.5rem; margin-bottom: 0.75rem">👤</div>
+            <div style="font-weight: 700; margin-bottom: 0.4rem">العميل العادي</div>
+            <div style="font-size: 0.78rem; color: var(--muted); line-height: 1.6">
+              استعلام / شراء / تتبع شحنة
+            </div>
+            <div style="margin-top: 0.75rem"><span class="tag t-blue">Guest & Verified</span></div>
+          </div>
+
+          <div class="card" style="padding: 1.5rem; text-align: center">
+            <div style="font-size: 2.5rem; margin-bottom: 0.75rem">🏍️</div>
+            <div style="font-weight: 700; margin-bottom: 0.4rem">المندوب</div>
+            <div style="font-size: 0.78rem; color: var(--muted); line-height: 1.6">
+              استلام / تسليم / مسح QR
+            </div>
+            <div style="margin-top: 0.75rem"><span class="tag t-orange">Delivery Agent</span></div>
+          </div>
+
+          <div class="card" style="padding: 1.5rem; text-align: center">
+            <div style="font-size: 2.5rem; margin-bottom: 0.75rem">🔧</div>
+            <div style="font-weight: 700; margin-bottom: 0.4rem">المهندس</div>
+            <div style="font-size: 0.78rem; color: var(--muted); line-height: 1.6">
+              VIN / بيانات عملاء / القطع المناسبة
+            </div>
+            <div style="margin-top: 0.75rem"><span class="tag t-teal">Engineer</span></div>
+          </div>
+
+          <div class="card" style="padding: 1.5rem; text-align: center">
+            <div style="font-size: 2.5rem; margin-bottom: 0.75rem">🏪</div>
+            <div style="font-weight: 700; margin-bottom: 0.4rem">المتجر / الشريك</div>
+            <div style="font-size: 0.78rem; color: var(--muted); line-height: 1.6">
+              إدارة المنتجات / الطلبات
+            </div>
+            <div style="margin-top: 0.75rem"><span class="tag t-purple">Merchant</span></div>
+          </div>
+
+          <div
+            class="card"
+            style="padding: 1.5rem; text-align: center; border-color: rgba(202, 138, 4, 0.15)"
+          >
+            <div style="font-size: 2.5rem; margin-bottom: 0.75rem">👑</div>
+            <div style="font-weight: 700; margin-bottom: 0.4rem; color: var(--yellow-l)">
+              المدير / الأدمن
+            </div>
+            <div style="font-size: 0.78rem; color: var(--muted); line-height: 1.6">
+              تحكم كامل بالنظام
+            </div>
+            <div style="margin-top: 0.75rem"><span class="tag t-yellow">Super Admin</span></div>
+          </div>
+        </div>
+
+        <!-- Auth flow -->
+        <div class="card" style="padding: 2rem">
+          <h3 style="font-weight: 700; margin-bottom: 1.5rem; font-size: 1rem">
+            🔐 نظام الصلاحيات والتوثيق
+          </h3>
+          <div style="overflow-x: auto">
+            <table
+              class="dtable cmp"
+              style="width: 100%; border-collapse: collapse; min-width: 600px"
+            >
+              <thead>
+                <tr>
+                  <th>الميزة / الخدمة</th>
+                  <th>بدون تسجيل</th>
+                  <th>مسجل (غير موثق)</th>
+                  <th>موثق الهوية</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>تصفح المنتجات</td>
+                  <td class="yes">✓</td>
+                  <td class="yes">✓</td>
+                  <td class="yes">✓</td>
+                </tr>
+                <tr>
+                  <td>الاستعلام عبر واتساب</td>
+                  <td class="no">✗</td>
+                  <td class="yes">✓</td>
+                  <td class="yes">✓</td>
+                </tr>
+                <tr>
+                  <td>تتبع الشحنة</td>
+                  <td class="yes">✓ برقم الشحنة</td>
+                  <td class="yes">✓</td>
+                  <td class="yes">✓</td>
+                </tr>
+                <tr>
+                  <td>الشراء والدفع</td>
+                  <td class="no">✗</td>
+                  <td class="no">✗</td>
+                  <td class="yes">✓</td>
+                </tr>
+                <tr>
+                  <td>طلب الشحن</td>
+                  <td class="no">✗</td>
+                  <td class="no">✗</td>
+                  <td class="yes">✓</td>
+                </tr>
+                <tr>
+                  <td>المحفظة المالية</td>
+                  <td class="no">✗</td>
+                  <td class="no">✗</td>
+                  <td class="yes">✓ موثق بالكامل</td>
+                </tr>
+                <tr>
+                  <td>كشف الحساب</td>
+                  <td class="no">✗</td>
+                  <td class="yes">✓</td>
+                  <td class="yes">✓</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ MODULE 5: MARKETING -->
+    <section style="max-width: 1280px; margin: 0 auto; padding: 6rem 2rem">
+      <div style="margin-bottom: 3.5rem">
+        <div class="sec-label">05 — الوحدة الخامسة</div>
+        <div class="sec-line"></div>
+        <h2 class="bebas" style="font-size: 2.8rem">لوحة التسويق وإدارة التواصل</h2>
+        <p style="color: var(--muted); max-width: 600px; margin-top: 0.5rem; line-height: 1.8">
+          منصة تسويق داخلية متكاملة للتواصل مع آلاف العملاء دفعة واحدة عبر قنوات متعددة.
+        </p>
+      </div>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+          gap: 1.25rem;
+          margin-bottom: 2rem;
+        "
+        class="three-col"
+      >
+        <div class="card" style="padding:1.75rem;glow-blue">
+          <div
+            class="ib"
+            style="
+              background: rgba(37, 99, 235, 0.1);
+              border: 1px solid rgba(96, 165, 250, 0.2);
+              margin-bottom: 1.25rem;
+            "
+          >
+            📨
+          </div>
+          <div style="font-weight: 700; margin-bottom: 0.6rem">رسائل جماعية واتساب</div>
+          <div style="font-size: 0.83rem; color: var(--muted); line-height: 1.7">
+            إرسال حملات ترويجية لـ 1000–2000 عميل دفعة واحدة مع قوالب مخصصة وشخصنة تلقائية لاسم
+            العميل.
+          </div>
+          <div style="margin-top: 1rem"><span class="tag t-blue">Bulk WhatsApp</span></div>
+        </div>
+
+        <div class="card" style="padding: 1.75rem">
+          <div
+            class="ib"
+            style="
+              background: rgba(13, 148, 136, 0.1);
+              border: 1px solid rgba(45, 212, 191, 0.2);
+              margin-bottom: 1.25rem;
+            "
+          >
+            📊
+          </div>
+          <div style="font-weight: 700; margin-bottom: 0.6rem">تقارير حملة تسويقية</div>
+          <div style="font-size: 0.83rem; color: var(--muted); line-height: 1.7">
+            معدل فتح الرسائل، نسبة الردود، الحملات الأنجح، أوقات الإرسال المثلى، والتحويلات الفعلية.
+          </div>
+          <div style="margin-top: 1rem"><span class="tag t-teal">Analytics</span></div>
+        </div>
+
+        <div class="card" style="padding: 1.75rem">
+          <div
+            class="ib"
+            style="
+              background: rgba(124, 58, 237, 0.1);
+              border: 1px solid rgba(167, 139, 250, 0.2);
+              margin-bottom: 1.25rem;
+            "
+          >
+            💬
+          </div>
+          <div style="font-weight: 700; margin-bottom: 0.6rem">إدارة المحادثات</div>
+          <div style="font-size: 0.83rem; color: var(--muted); line-height: 1.7">
+            صندوق رسائل موحد لجميع محادثات الواتساب مع تصنيف العملاء وتاريخ كل محادثة.
+          </div>
+          <div style="margin-top: 1rem"><span class="tag t-purple">Inbox</span></div>
+        </div>
+
+        <div class="card" style="padding: 1.75rem">
+          <div
+            class="ib"
+            style="
+              background: rgba(234, 88, 12, 0.1);
+              border: 1px solid rgba(251, 146, 60, 0.2);
+              margin-bottom: 1.25rem;
+            "
+          >
+            🎯
+          </div>
+          <div style="font-weight: 700; margin-bottom: 0.6rem">تقسيم الجمهور</div>
+          <div style="font-size: 0.83rem; color: var(--muted); line-height: 1.7">
+            استهداف شريحة محددة من العملاء بناءً على تاريخ الشراء، المنطقة الجغرافية، أو نوع
+            السيارة.
+          </div>
+          <div style="margin-top: 1rem"><span class="tag t-orange">Segmentation</span></div>
+        </div>
+
+        <div class="card" style="padding: 1.75rem">
+          <div
+            class="ib"
+            style="
+              background: rgba(202, 138, 4, 0.1);
+              border: 1px solid rgba(253, 224, 71, 0.2);
+              margin-bottom: 1.25rem;
+            "
+          >
+            📅
+          </div>
+          <div style="font-weight: 700; margin-bottom: 0.6rem">جدولة الحملات</div>
+          <div style="font-size: 0.83rem; color: var(--muted); line-height: 1.7">
+            ضبط وقت الإرسال مسبقاً، رسائل عيد الميلاد التلقائية، تذكيرات الصيانة الدورية.
+          </div>
+          <div style="margin-top: 1rem"><span class="tag t-yellow">Scheduled</span></div>
+        </div>
+
+        <div class="card" style="padding: 1.75rem">
+          <div
+            class="ib"
+            style="
+              background: rgba(22, 163, 74, 0.1);
+              border: 1px solid rgba(74, 222, 128, 0.2);
+              margin-bottom: 1.25rem;
+            "
+          >
+            🌐
+          </div>
+          <div style="font-weight: 700; margin-bottom: 0.6rem">تكامل وسائل التواصل</div>
+          <div style="font-size: 0.83rem; color: var(--muted); line-height: 1.7">
+            ربط صفحات فيسبوك وإنستغرام مع إدارة التعليقات والرسائل من لوحة تحكم واحدة.
+          </div>
+          <div style="margin-top: 1rem"><span class="tag t-green">Social Media</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ MODULE 6: DELIVERY -->
+    <section style="background: var(--bg2); padding: 6rem 0">
+      <div class="hdiv"></div>
+      <div style="max-width: 1280px; margin: 0 auto; padding: 5rem 2rem 0">
+        <div style="margin-bottom: 3.5rem">
+          <div class="sec-label">06 — الوحدة السادسة</div>
+          <div class="sec-line"></div>
+          <h2 class="bebas" style="font-size: 2.8rem">نظام الشحن والتوصيل</h2>
+          <p style="color: var(--muted); max-width: 640px; margin-top: 0.5rem; line-height: 1.8">
+            منظومة شحن متكاملة من لحظة تسليم الطرد للمندوب حتى وصوله للمستلم — مع تتبع لحظي وتوثيق
+            كل خطوة بـ QR Code.
+          </p>
+        </div>
+
+        <div
+          style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem"
+          class="two-col"
+        >
+          <!-- Shipment Journey -->
+          <div class="card" style="padding: 2rem">
+            <h3 style="font-weight: 700; margin-bottom: 1.75rem; font-size: 1rem">
+              🗺️ رحلة الشحنة — من البداية للنهاية
+            </h3>
+            <div style="display: flex; flex-direction: column; gap: 1.5rem">
+              <div class="step-wrap">
+                <div
+                  class="step-num"
+                  style="
+                    background: rgba(234, 88, 12, 0.1);
+                    border-color: rgba(251, 146, 60, 0.4);
+                    color: var(--orange-l);
+                  "
+                >
+                  📦
+                </div>
+                <div style="padding-bottom: 1.25rem">
+                  <div style="font-weight: 600; font-size: 0.9rem">إنشاء الشحنة + طباعة الملصق</div>
+                  <div style="font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem">
+                    بيانات تلقائية: المرسل / المستلم / المحافظة / QR Code
+                  </div>
+                </div>
+              </div>
+              <div class="step-wrap">
+                <div class="step-num">01</div>
+                <div style="padding-bottom: 1.25rem">
+                  <div style="font-weight: 600; font-size: 0.9rem">مسح QR عند استلام المندوب</div>
+                  <div style="font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem">
+                    تسجيل موقع الاستلام والوقت ورقم المندوب
+                  </div>
+                </div>
+              </div>
+              <div class="step-wrap">
+                <div class="step-num">02</div>
+                <div style="padding-bottom: 1.25rem">
+                  <div style="font-weight: 600; font-size: 0.9rem">
+                    تسليم بين المناديب (اختياري)
+                  </div>
+                  <div style="font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem">
+                    كل نقل داخلي موثق بمسح QR ويظهر في التتبع
+                  </div>
+                </div>
+              </div>
+              <div class="step-wrap">
+                <div class="step-num">03</div>
+                <div style="padding-bottom: 1.25rem">
+                  <div style="font-weight: 600; font-size: 0.9rem">وصول نقطة الاستلام</div>
+                  <div style="font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem">
+                    تحديث تلقائي + إشعار واتساب للعميل
+                  </div>
+                </div>
+              </div>
+              <div class="step-wrap">
+                <div
+                  class="step-num"
+                  style="
+                    background: rgba(22, 163, 74, 0.15);
+                    border-color: var(--green);
+                    color: var(--green-l);
+                  "
+                >
+                  ✓
+                </div>
+                <div>
+                  <div style="font-weight: 600; font-size: 0.9rem; color: var(--green-l)">
+                    تأكيد الاستلام النهائي
+                  </div>
+                  <div style="font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem">
+                    مسح QR أو إرسال رقم الشحنة + إشعار فوري
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipping Label + Features -->
+          <div style="display: flex; flex-direction: column; gap: 1.25rem">
+            <!-- Label mockup -->
+            <div class="card" style="padding: 1.75rem; border-color: rgba(234, 88, 12, 0.15)">
+              <div style="font-weight: 700; margin-bottom: 1.25rem; font-size: 0.95rem">
+                🏷️ ملصق الشحن التلقائي
+              </div>
+              <div
+                style="
+                  background: var(--bg4);
+                  border: 2px dashed rgba(255, 255, 255, 0.1);
+                  border-radius: 12px;
+                  padding: 1.25rem;
+                  font-size: 0.8rem;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    margin-bottom: 1rem;
+                  "
+                >
+                  <div>
+                    <div class="mono" style="font-size: 0.65rem; color: var(--muted)">
+                      SHIPMENT ID
+                    </div>
+                    <div
+                      class="mono"
+                      style="font-size: 0.9rem; color: var(--text); font-weight: 700"
+                    >
+                      SHP-2025-00489
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      width: 60px;
+                      height: 60px;
+                      background: rgba(255, 255, 255, 0.06);
+                      border-radius: 8px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 1.8rem;
+                    "
+                  >
+                    QR
+                  </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem">
+                  <div>
+                    <div style="font-size: 0.68rem; color: var(--muted)">المرسل</div>
+                    <div style="font-weight: 600; font-size: 0.8rem">محل الأجزاء المتحدة</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.68rem; color: var(--muted)">المستلم</div>
+                    <div style="font-weight: 600; font-size: 0.8rem">أحمد محمد علي</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.68rem; color: var(--muted)">الجوال</div>
+                    <div style="font-weight: 600; font-size: 0.8rem">05xxxxxxxx</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.68rem; color: var(--muted)">المحافظة</div>
+                    <div style="font-weight: 600; font-size: 0.8rem">صنعاء</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.68rem; color: var(--muted)">المديرية</div>
+                    <div style="font-weight: 600; font-size: 0.8rem">معين</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.68rem; color: var(--muted)">نقطة الاستلام</div>
+                    <div style="font-weight: 600; font-size: 0.8rem">مكتب نقل الأمانة</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="padding: 1.5rem">
+              <div style="font-weight: 700; margin-bottom: 0.75rem">📍 اختيار نقطة الاستلام</div>
+              <p style="font-size: 0.82rem; color: var(--muted); line-height: 1.7">
+                يختار المستخدم المحافظة ← ثم المديرية ← ثم النقطة المتاحة. كل نقطة تحتوي: العنوان،
+                ساعات العمل، رقم التواصل.
+              </p>
+            </div>
+
+            <div class="card" style="padding: 1.5rem">
+              <div style="font-weight: 700; margin-bottom: 0.75rem">📱 تطبيق المندوب</div>
+              <p style="font-size: 0.82rem; color: var(--muted); line-height: 1.7">
+                واجهة مبسطة للمندوب: قائمة شحناته / مسح QR / تأكيد التسليم / سجل العمليات / تقييم
+                الأداء.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ MODULE 7+8: AUTO PARTS + VIN -->
+    <section style="max-width: 1280px; margin: 0 auto; padding: 6rem 2rem">
+      <div style="margin-bottom: 3.5rem">
+        <div class="sec-label">07 — المرحلة الثانية</div>
+        <div
+          class="sec-line"
+          style="background: linear-gradient(90deg, var(--blue), transparent)"
+        ></div>
+        <h2 class="bebas" style="font-size: 2.8rem">متجر قطع غيار السيارات</h2>
+        <div
+          style="
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            border-radius: 8px;
+            padding: 0.4rem 1rem;
+            margin-top: 0.5rem;
+          "
+        >
+          <span class="phase-badge ph2">PHASE 02 — مرحلة لاحقة</span>
+        </div>
+      </div>
+
+      <div
+        style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; margin-bottom: 2rem"
+        class="two-col"
+      >
+        <div style="display: flex; flex-direction: column; gap: 1.25rem">
+          <div class="card" style="padding: 1.75rem; border-color: rgba(37, 99, 235, 0.15)">
+            <div
+              style="
+                font-weight: 700;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+              "
+            >
+              <span>🔑</span> نظام VIN — رقم الشاصي
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)"
+                >إدخال رقم الشاصي عند التسجيل أو من الحساب</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)"
+                >حفظ تفاصيل السيارة تلقائياً (الموديل/السنة/المحرك)</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)">عرض القطع المناسبة مباشرة</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)"
+                >اقتراح البدائل المتوفرة والعروض الخاصة</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)"
+                >حفظ أكثر من سيارة في الحساب</span
+              >
+            </div>
+          </div>
+
+          <div class="card" style="padding: 1.75rem">
+            <div
+              style="
+                font-weight: 700;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+              "
+            >
+              <span>🔧</span> حساب المهندس
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)"
+                >إضافة سيارات عملائه مع أسمائهم</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)"
+                >الرجوع السريع لبيانات أي سيارة</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)"
+                >طلب القطع مباشرة باسم العميل</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)">تاريخ الصيانة لكل سيارة</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parts Classification -->
+        <div class="card" style="padding: 2rem">
+          <h3 style="font-weight: 700; margin-bottom: 1.5rem; font-size: 1rem">
+            📦 تصنيف قطع الغيار
+          </h3>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem">
+            <div
+              style="
+                background: var(--bg4);
+                border-radius: 12px;
+                padding: 1.25rem;
+                border: 1px solid rgba(202, 138, 4, 0.15);
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  margin-bottom: 0.75rem;
+                "
+              >
+                <div style="font-weight: 700; font-size: 0.95rem">⭐ القطع الأصلية (OEM)</div>
+                <span class="tag t-yellow">Original</span>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--muted)">
+                قطع معتمدة من الشركة المصنعة، ضمان كامل، الجودة الأعلى.
+              </div>
+            </div>
+
+            <div
+              style="
+                background: var(--bg4);
+                border-radius: 12px;
+                padding: 1.25rem;
+                border: 1px solid rgba(37, 99, 235, 0.15);
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  margin-bottom: 0.75rem;
+                "
+              >
+                <div style="font-weight: 700; font-size: 0.95rem">🔵 القطع التجارية</div>
+                <span class="tag t-blue">Commercial</span>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--muted)">
+                قطع ذات جودة جيدة بأسعار أقل، مناسبة للسيارات المتوسطة.
+              </div>
+            </div>
+
+            <div
+              style="
+                background: var(--bg4);
+                border-radius: 12px;
+                padding: 1.25rem;
+                border: 1px solid rgba(22, 163, 74, 0.15);
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  margin-bottom: 0.75rem;
+                "
+              >
+                <div style="font-weight: 700; font-size: 0.95rem">🟢 القطع الاقتصادية</div>
+                <span class="tag t-green">Economy</span>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--muted)">
+                أسعار تنافسية للسيارات الأقدم أو الميزانية المحدودة.
+              </div>
+            </div>
+
+            <div
+              style="
+                background: rgba(37, 99, 235, 0.05);
+                border: 1px solid rgba(96, 165, 250, 0.1);
+                border-radius: 10px;
+                padding: 1rem;
+              "
+            >
+              <div style="font-size: 0.82rem; color: var(--blue-l); font-weight: 600">
+                🏭 عرض الماركات المتعددة
+              </div>
+              <div style="font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem">
+                لكل قطعة يتم عرض جميع الماركات المتوفرة مع السعر والتقييم، والمستخدم يختار ما
+                يناسبه.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ MODULE 9: WALLET -->
+    <section style="background: var(--bg2); padding: 6rem 0">
+      <div class="hdiv"></div>
+      <div style="max-width: 1280px; margin: 0 auto; padding: 5rem 2rem 0">
+        <div style="margin-bottom: 3.5rem">
+          <div class="sec-label">08 — المرحلة الثالثة</div>
+          <div
+            class="sec-line"
+            style="background: linear-gradient(90deg, var(--purple), transparent)"
+          ></div>
+          <h2 class="bebas" style="font-size: 2.8rem">المحفظة المالية الداخلية</h2>
+          <div
+            style="
+              display: inline-block;
+              background: rgba(124, 58, 237, 0.1);
+              border: 1px solid rgba(167, 139, 250, 0.2);
+              border-radius: 8px;
+              padding: 0.4rem 1rem;
+              margin-top: 0.5rem;
+            "
+          >
+            <span class="phase-badge ph3">PHASE 03 — مرحلة مستقبلية</span>
+          </div>
+        </div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.25rem;
+          "
+        >
+          <div class="card" style="padding: 1.75rem; border-color: rgba(124, 58, 237, 0.15)">
+            <div style="font-size: 2rem; margin-bottom: 0.75rem">💳</div>
+            <div style="font-weight: 700; margin-bottom: 0.5rem">الدفع داخل التطبيق</div>
+            <div style="font-size: 0.82rem; color: var(--muted); line-height: 1.7">
+              شراء وسداد جميع الخدمات من رصيد المحفظة الداخلية.
+            </div>
+          </div>
+
+          <div class="card" style="padding: 1.75rem; border-color: rgba(124, 58, 237, 0.15)">
+            <div style="font-size: 2rem; margin-bottom: 0.75rem">📤</div>
+            <div style="font-weight: 700; margin-bottom: 0.5rem">إرسال واستقبال الحوالات</div>
+            <div style="font-size: 0.82rem; color: var(--muted); line-height: 1.7">
+              تحويل رصيد بين المستخدمين داخلياً أو لحسابات بنكية خارجية.
+            </div>
+          </div>
+
+          <div class="card" style="padding: 1.75rem; border-color: rgba(124, 58, 237, 0.15)">
+            <div style="font-size: 2rem; margin-bottom: 0.75rem">📋</div>
+            <div style="font-weight: 700; margin-bottom: 0.5rem">تسديد المدفوعات</div>
+            <div style="font-size: 0.82rem; color: var(--muted); line-height: 1.7">
+              سداد الفواتير والرسوم المستحقة من داخل التطبيق مباشرة.
+            </div>
+          </div>
+
+          <div class="card" style="padding: 1.75rem; border-color: rgba(124, 58, 237, 0.15)">
+            <div style="font-size: 2rem; margin-bottom: 0.75rem">🏦</div>
+            <div style="font-weight: 700; margin-bottom: 0.5rem">الشراء بالتقسيط</div>
+            <div style="font-size: 0.82rem; color: var(--muted); line-height: 1.7">
+              ربط مع بنك أو جهة تمويل للشراء الآن والسداد على أقساط.
+            </div>
+          </div>
+
+          <div class="card" style="padding: 1.75rem; border-color: rgba(124, 58, 237, 0.15)">
+            <div style="font-size: 2rem; margin-bottom: 0.75rem">🔐</div>
+            <div style="font-weight: 700; margin-bottom: 0.5rem">توثيق موسّع</div>
+            <div style="font-size: 0.82rem; color: var(--muted); line-height: 1.7">
+              تحقق إضافي من الهوية (KYC) مطلوب لتفعيل المحفظة الكاملة.
+            </div>
+          </div>
+
+          <div class="card" style="padding: 1.75rem; border-color: rgba(124, 58, 237, 0.15)">
+            <div style="font-size: 2rem; margin-bottom: 0.75rem">📊</div>
+            <div style="font-weight: 700; margin-bottom: 0.5rem">كشف حساب تفصيلي</div>
+            <div style="font-size: 0.82rem; color: var(--muted); line-height: 1.7">
+              تاريخ كامل لكل حركة مالية مع تصنيف وتصدير بـ PDF.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ MODULE 10: ADMIN -->
+    <section style="max-width: 1280px; margin: 0 auto; padding: 6rem 2rem">
+      <div style="margin-bottom: 3.5rem">
+        <div class="sec-label">09 — لوحة التحكم</div>
+        <div class="sec-line"></div>
+        <h2 class="bebas" style="font-size: 2.8rem">Admin Dashboard — لوحة الإدارة الشاملة</h2>
+      </div>
+
+      <!-- Dashboard preview -->
+      <div
+        class="card"
+        style="padding: 2rem; border-color: rgba(37, 99, 235, 0.15); margin-bottom: 2rem"
+      >
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+          "
+        >
+          <div>
+            <div style="font-weight: 700; font-size: 1.05rem">لوحة التحكم الرئيسية</div>
+            <div style="font-size: 0.78rem; color: var(--muted)">
+              نظرة شاملة على النظام — Real-time
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem">
+            <div class="live-dot"></div>
+            <span class="mono" style="font-size: 0.7rem; color: var(--muted)">LIVE DATA</span>
+          </div>
+        </div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+          "
+        >
+          <div class="stat">
+            <div class="bebas" style="font-size: 2.2rem; color: var(--blue-l); line-height: 1">
+              1,248
+            </div>
+            <div style="font-size: 0.75rem; color: var(--muted)">إجمالي المستخدمين</div>
+          </div>
+          <div class="stat">
+            <div class="bebas" style="font-size: 2.2rem; color: var(--teal-l); line-height: 1">
+              347
+            </div>
+            <div style="font-size: 0.75rem; color: var(--muted)">شحنة نشطة</div>
+          </div>
+          <div class="stat">
+            <div class="bebas" style="font-size: 2.2rem; color: var(--orange-l); line-height: 1">
+              89K
+            </div>
+            <div style="font-size: 0.75rem; color: var(--muted)">رسائل مرسلة</div>
+          </div>
+          <div class="stat">
+            <div class="bebas" style="font-size: 2.2rem; color: var(--green-l); line-height: 1">
+              98%
+            </div>
+            <div style="font-size: 0.75rem; color: var(--muted)">معدل التوصيل</div>
+          </div>
+          <div class="stat">
+            <div class="bebas" style="font-size: 2.2rem; color: var(--purple-l); line-height: 1">
+              24
+            </div>
+            <div style="font-size: 0.75rem; color: var(--muted)">حملة تسويقية</div>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: rgba(220, 38, 38, 0.05);
+            border: 1px solid rgba(248, 113, 113, 0.12);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+          "
+        >
+          <span style="color: var(--red-l); font-weight: 700; font-size: 0.83rem"
+            >🔔 تنبيهات النظام</span
+          >
+          <span style="font-size: 0.78rem; color: var(--muted)">5 شحنات تأخرت عن موعد التسليم</span>
+          <span style="color: var(--muted)">|</span>
+          <span style="font-size: 0.78rem; color: var(--muted)"
+            >حملة "عروض الخميس" لم تكتمل الإرسال</span
+          >
+          <span style="color: var(--muted)">|</span>
+          <span style="font-size: 0.78rem; color: var(--muted)">3 عملاء طلبوا التواصل</span>
+        </div>
+      </div>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+          gap: 1.25rem;
+        "
+        class="three-col"
+      >
+        <div class="card" style="padding: 1.75rem">
+          <div
+            style="
+              font-weight: 700;
+              margin-bottom: 1rem;
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+            "
+          >
+            <span>👥</span> إدارة المستخدمين
+          </div>
+          <div class="fi">
+            <div class="fi-dot"></div>
+            <span style="font-size: 0.82rem; color: var(--muted)"
+              >عرض جميع المستخدمين وأنواعهم</span
+            >
+          </div>
+          <div class="fi">
+            <div class="fi-dot"></div>
+            <span style="font-size: 0.82rem; color: var(--muted)"
+              >تفعيل / تعطيل / تعديل الحساب</span
+            >
+          </div>
+          <div class="fi">
+            <div class="fi-dot"></div>
+            <span style="font-size: 0.82rem; color: var(--muted)">إدارة مستويات التوثيق</span>
+          </div>
+          <div class="fi">
+            <div class="fi-dot"></div>
+            <span style="font-size: 0.82rem; color: var(--muted)">تقييم أداء المناديب</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 1.75rem">
+          <div
+            style="
+              font-weight: 700;
+              margin-bottom: 1rem;
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+            "
+          >
+            <span>📦</span> إدارة الشحنات
+          </div>
+          <div class="fi">
+            <div class="fi-dot" style="background: var(--orange-l)"></div>
+            <span style="font-size: 0.82rem; color: var(--muted)">متابعة جميع الشحنات النشطة</span>
+          </div>
+          <div class="fi">
+            <div class="fi-dot" style="background: var(--orange-l)"></div>
+            <span style="font-size: 0.82rem; color: var(--muted)">تعديل حالة الشحنة يدوياً</span>
+          </div>
+          <div class="fi">
+            <div class="fi-dot" style="background: var(--orange-l)"></div>
+            <span style="font-size: 0.82rem; color: var(--muted)"
+              >تقارير الأداء اليومية والشهرية</span
+            >
+          </div>
+          <div class="fi">
+            <div class="fi-dot" style="background: var(--orange-l)"></div>
+            <span style="font-size: 0.82rem; color: var(--muted)">إدارة نقاط الاستلام</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 1.75rem">
+          <div
+            style="
+              font-weight: 700;
+              margin-bottom: 1rem;
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+            "
+          >
+            <span>📊</span> التقارير والإحصائيات
+          </div>
+          <div class="fi">
+            <div class="fi-dot" style="background: var(--purple-l)"></div>
+            <span style="font-size: 0.82rem; color: var(--muted)">تقارير المبيعات والإيرادات</span>
+          </div>
+          <div class="fi">
+            <div class="fi-dot" style="background: var(--purple-l)"></div>
+            <span style="font-size: 0.82rem; color: var(--muted)">إحصائيات الرسائل والحملات</span>
+          </div>
+          <div class="fi">
+            <div class="fi-dot" style="background: var(--purple-l)"></div>
+            <span style="font-size: 0.82rem; color: var(--muted)">أداء المناديب وتقييمهم</span>
+          </div>
+          <div class="fi">
+            <div class="fi-dot" style="background: var(--purple-l)"></div>
+            <span style="font-size: 0.82rem; color: var(--muted)"
+              >تصدير التقارير بـ Excel / PDF</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ TECH STACK -->
+    <section style="background: var(--bg2); padding: 6rem 0">
+      <div class="hdiv"></div>
+      <div style="max-width: 1280px; margin: 0 auto; padding: 5rem 2rem 0">
+        <div style="margin-bottom: 3.5rem">
+          <div class="sec-label">10 — البنية التقنية</div>
+          <div class="sec-line"></div>
+          <h2 class="bebas" style="font-size: 2.8rem">Technical Architecture</h2>
+          <p style="color: var(--muted); max-width: 580px; margin-top: 0.5rem; line-height: 1.8">
+            بنية تقنية حديثة مبنية على مبدأ Microservices تضمن التوسع والمرونة وإضافة ميزات جديدة
+            بدون إعادة بناء.
+          </p>
+        </div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+          "
+          class="three-col"
+        >
+          <div class="card" style="padding: 1.75rem">
+            <div
+              class="mono"
+              style="
+                font-size: 0.7rem;
+                color: var(--blue-l);
+                margin-bottom: 0.75rem;
+                letter-spacing: 0.1em;
+              "
+            >
+              BACKEND
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)"
+                >Node.js / Python (FastAPI)</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)">REST API + GraphQL</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)">PostgreSQL + Redis Cache</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)">Docker + Microservices</span>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 1.75rem">
+            <div
+              class="mono"
+              style="
+                font-size: 0.7rem;
+                color: var(--teal-l);
+                margin-bottom: 0.75rem;
+                letter-spacing: 0.1em;
+              "
+            >
+              FRONTEND & MOBILE
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)">React.js / Next.js (Web)</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)"
+                >React Native (iOS & Android)</span
+              >
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)">PWA للدخول من المتصفح</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--teal-l)"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)"
+                >Responsive على جميع الأجهزة</span
+              >
+            </div>
+          </div>
+
+          <div class="card" style="padding: 1.75rem">
+            <div
+              class="mono"
+              style="
+                font-size: 0.7rem;
+                color: var(--orange-l);
+                margin-bottom: 0.75rem;
+                letter-spacing: 0.1em;
+              "
+            >
+              INTEGRATIONS
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--orange-l)"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)">WhatsApp Business API</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--orange-l)"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)">SMS Gateway محلي / دولي</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--orange-l)"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)">VIN Decoder API</span>
+            </div>
+            <div class="fi">
+              <div class="fi-dot" style="background: var(--orange-l)"></div>
+              <span style="font-size: 0.83rem; color: var(--muted)">Payment Gateway محلي</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scalability highlight -->
+        <div
+          class="card"
+          style="
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.06) 0%, var(--bg3) 100%);
+            border-color: rgba(37, 99, 235, 0.2);
+          "
+        >
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 1rem;
+              margin-bottom: 1.5rem;
+              flex-wrap: wrap;
+            "
+          >
+            <div style="font-size: 2rem">🏗️</div>
+            <div>
+              <div style="font-weight: 800; font-size: 1.05rem">مبدأ التوسع بدون إعادة البناء</div>
+              <div style="font-size: 0.82rem; color: var(--muted)">
+                Architecture designed for growth from day one
+              </div>
+            </div>
+          </div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+              gap: 1rem;
+            "
+          >
+            <div
+              style="
+                text-align: center;
+                padding: 1.1rem;
+                background: var(--bg4);
+                border-radius: 11px;
+              "
+            >
+              <div style="font-size: 1.5rem; margin-bottom: 0.4rem">🔌</div>
+              <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 0.25rem">
+                Plugin Architecture
+              </div>
+              <div style="font-size: 0.75rem; color: var(--muted)">
+                كل وحدة مستقلة قابلة للإضافة أو التعطيل
+              </div>
+            </div>
+            <div
+              style="
+                text-align: center;
+                padding: 1.1rem;
+                background: var(--bg4);
+                border-radius: 11px;
+              "
+            >
+              <div style="font-size: 1.5rem; margin-bottom: 0.4rem">🗃️</div>
+              <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 0.25rem">
+                Database Migrations
+              </div>
+              <div style="font-size: 0.75rem; color: var(--muted)">
+                تعديل قاعدة البيانات بأمان بدون فقدان بيانات
+              </div>
+            </div>
+            <div
+              style="
+                text-align: center;
+                padding: 1.1rem;
+                background: var(--bg4);
+                border-radius: 11px;
+              "
+            >
+              <div style="font-size: 1.5rem; margin-bottom: 0.4rem">🔑</div>
+              <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 0.25rem">
+                Role-Based Access
+              </div>
+              <div style="font-size: 0.75rem; color: var(--muted)">
+                إضافة أدوار وصلاحيات جديدة دون تغيير الكود
+              </div>
+            </div>
+            <div
+              style="
+                text-align: center;
+                padding: 1.1rem;
+                background: var(--bg4);
+                border-radius: 11px;
+              "
+            >
+              <div style="font-size: 1.5rem; margin-bottom: 0.4rem">📈</div>
+              <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 0.25rem">
+                Auto Scaling
+              </div>
+              <div style="font-size: 0.75rem; color: var(--muted)">
+                يتكيف مع ارتفاع عدد المستخدمين تلقائياً
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ TIMELINE -->
+    <section style="max-width: 1280px; margin: 0 auto; padding: 6rem 2rem">
+      <div style="margin-bottom: 3.5rem">
+        <div class="sec-label">11 — خطة التنفيذ</div>
+        <div class="sec-line"></div>
+        <h2 class="bebas" style="font-size: 2.8rem">خارطة الطريق التنفيذية</h2>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 2rem">
+        <div class="tl-item">
+          <div
+            class="tl-dot"
+            style="background: rgba(22, 163, 74, 0.15); border: 2px solid rgba(74, 222, 128, 0.35)"
+          >
+            🌱
+          </div>
+          <div
+            class="card"
+            style="padding: 1.75rem; flex: 1; border-color: rgba(22, 163, 74, 0.15)"
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 1rem;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+              "
+            >
+              <div>
+                <span class="phase-badge ph1">المرحلة الأولى</span>
+                <div style="font-weight: 800; font-size: 1.05rem; margin-top: 0.4rem">
+                  التأسيس — نظام التشغيل الأساسي
+                </div>
+              </div>
+              <div style="text-align: left"></div>
+            </div>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 0.6rem;
+              "
+            >
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ نظام إشعارات واتساب وSMS
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ بوت الاستعلام عبر واتساب
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ ربط النظام المحاسبي
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ نظام المستخدمين والتوثيق
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ لوحة التسويق والرسائل الجماعية
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ نظام الشحن والتتبع بـ QR
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div
+            class="tl-dot"
+            style="background: rgba(37, 99, 235, 0.15); border: 2px solid rgba(96, 165, 250, 0.35)"
+          >
+            🚀
+          </div>
+          <div
+            class="card"
+            style="padding: 1.75rem; flex: 1; border-color: rgba(37, 99, 235, 0.15)"
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 1rem;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+              "
+            >
+              <div>
+                <span class="phase-badge ph2">المرحلة الثانية</span>
+                <div style="font-weight: 800; font-size: 1.05rem; margin-top: 0.4rem">
+                  التوسع — المتجر الإلكتروني
+                </div>
+              </div>
+              <div style="text-align: left"></div>
+            </div>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 0.6rem;
+              "
+            >
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ متجر قطع غيار السيارات
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ نظام VIN (رقم الشاصي)
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ تصنيف القطع والماركات
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ حساب المهندس
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ لوحة إدارة المنتجات
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ نظام العروض والتخفيضات
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div
+            class="tl-dot"
+            style="
+              background: rgba(124, 58, 237, 0.15);
+              border: 2px solid rgba(167, 139, 250, 0.35);
+            "
+          >
+            💎
+          </div>
+          <div
+            class="card"
+            style="padding: 1.75rem; flex: 1; border-color: rgba(124, 58, 237, 0.15)"
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 1rem;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+              "
+            >
+              <div>
+                <span class="phase-badge ph3">المرحلة الثالثة</span>
+                <div style="font-weight: 800; font-size: 1.05rem; margin-top: 0.4rem">
+                  النضج — المحفظة المالية
+                </div>
+              </div>
+              <div style="text-align: left"></div>
+            </div>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 0.6rem;
+              "
+            >
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ محفظة مالية داخلية
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ استقبال وإرسال الحوالات
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ الدفع الإلكتروني
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ التقسيط والتمويل
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ KYC وتوثيق هوية كامل
+              </div>
+              <div
+                style="
+                  font-size: 0.82rem;
+                  color: var(--muted);
+                  background: var(--bg4);
+                  padding: 0.6rem 0.85rem;
+                  border-radius: 8px;
+                "
+              >
+                ✓ ربط مع البنوك والتمويل
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ PRICING -->
+    <section style="background: var(--bg2); padding: 6rem 0">
+      <div class="hdiv"></div>
+      <div style="max-width: 1280px; margin: 0 auto; padding: 5rem 2rem 0">
+        <div style="margin-bottom: 3.5rem; text-align: center">
+          <div class="sec-label" style="justify-content: center; display: flex">
+            12 — العرض المالي
+          </div>
+          <div
+            style="
+              width: 56px;
+              height: 3px;
+              background: linear-gradient(90deg, var(--blue), transparent);
+              border-radius: 2px;
+              margin: 0.75rem auto 1rem;
+            "
+          ></div>
+          <h2 class="bebas" style="font-size: 3rem">Investment & Timeline</h2>
+          <p
+            style="color: var(--muted); max-width: 520px; margin: 0.75rem auto 0; line-height: 1.8"
+          >
+            عرض مالي شامل يتضمن تكلفة بناء المنصة الكاملة للمرحلة الأولى مع الجدول الزمني التنفيذي.
+          </p>
+        </div>
+
+        <!-- Main price card -->
+        <div style="max-width: 820px; margin: 0 auto">
+          <div
+            class="card"
+            style="
+              padding: 3rem;
+              border-color: rgba(37, 99, 235, 0.3);
+              background: linear-gradient(
+                135deg,
+                rgba(37, 99, 235, 0.07) 0%,
+                rgba(13, 148, 136, 0.04) 50%,
+                var(--bg3) 100%
+              );
+              position: relative;
+              overflow: hidden;
+              text-align: center;
+              margin-bottom: 2rem;
+            "
+          >
+            <!-- Decorative bg number -->
+            <div
+              class="bebas"
+              style="
+                position: absolute;
+                font-size: 12rem;
+                color: rgba(37, 99, 235, 0.04);
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                white-space: nowrap;
+                line-height: 1;
+              "
+            >
+              3500
+            </div>
+
+            <div style="position: relative; z-index: 1">
+              <div
+                class="tag t-blue"
+                style="font-size: 0.75rem; margin-bottom: 1.5rem; display: inline-flex"
+              >
+                📋 المرحلة الأولى — التأسيس الكامل
+              </div>
+
+              <!-- Price -->
+              <div style="margin-bottom: 2rem">
+                <div style="font-size: 0.9rem; color: var(--muted); margin-bottom: 0.4rem">
+                  إجمالي تكلفة البناء
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    align-items: flex-start;
+                    justify-content: center;
+                    gap: 0.5rem;
+                    line-height: 1;
+                  "
+                >
+                  <span
+                    class="bebas"
+                    style="font-size: 1.5rem; color: var(--blue-l); margin-top: 0.75rem"
+                    >$</span
+                  >
+                  <span class="bebas" style="font-size: 6.5rem; color: var(--text)">3,500</span>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem">
+                  دولار أمريكي — شامل جميع الوحدات المذكورة
+                </div>
+              </div>
+
+              <!-- Divider -->
+              <div
+                style="
+                  width: 60%;
+                  height: 1px;
+                  background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(37, 99, 235, 0.3),
+                    transparent
+                  );
+                  margin: 2rem auto;
+                "
+              ></div>
+
+              <!-- Timeline -->
+              <div style="margin-bottom: 2.5rem">
+                <div style="font-size: 0.9rem; color: var(--muted); margin-bottom: 0.75rem">
+                  مدة التنفيذ
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 1rem;
+                    flex-wrap: wrap;
+                  "
+                >
+                  <div style="display: flex; align-items: center; gap: 0.5rem">
+                    <div
+                      style="
+                        width: 48px;
+                        height: 48px;
+                        background: rgba(16, 185, 129, 0.12);
+                        border: 2px solid rgba(74, 222, 128, 0.3);
+                        border-radius: 12px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 1.4rem;
+                      "
+                    >
+                      🗓️
+                    </div>
+                    <div style="text-align: right">
+                      <div
+                        class="bebas"
+                        style="font-size: 2.8rem; color: var(--green-l); line-height: 1"
+                      >
+                        3
+                      </div>
+                      <div style="font-size: 0.78rem; color: var(--muted)">أشهر تنفيذ</div>
+                    </div>
+                  </div>
+                  <div
+                    style="width: 1px; height: 50px; background: rgba(255, 255, 255, 0.08)"
+                  ></div>
+                  <div style="text-align: right">
+                    <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem">
+                      تاريخ البدء
+                    </div>
+                    <div style="font-weight: 700; color: var(--text)">
+                      فور الاتفاق والدفعة الأولى
+                    </div>
+                  </div>
+                  <div
+                    style="width: 1px; height: 50px; background: rgba(255, 255, 255, 0.08)"
+                  ></div>
+                  <div style="text-align: right">
+                    <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem">
+                      التسليم النهائي
+                    </div>
+                    <div style="font-weight: 700; color: var(--text)">نظام شغال بالكامل</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- What's included -->
+              <div
+                style="
+                  background: rgba(255, 255, 255, 0.03);
+                  border: 1px solid rgba(255, 255, 255, 0.06);
+                  border-radius: 14px;
+                  padding: 1.5rem;
+                  text-align: right;
+                  margin-bottom: 2rem;
+                "
+              >
+                <div
+                  style="
+                    font-weight: 700;
+                    margin-bottom: 1rem;
+                    font-size: 0.95rem;
+                    text-align: center;
+                  "
+                >
+                  ✅ ما يشمله السعر
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem">
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.6rem;
+                      font-size: 0.82rem;
+                      color: var(--muted);
+                    "
+                  >
+                    <span style="color: var(--green-l)">✓</span> نظام إشعارات واتساب وSMS
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.6rem;
+                      font-size: 0.82rem;
+                      color: var(--muted);
+                    "
+                  >
+                    <span style="color: var(--green-l)">✓</span> بوت استعلام واتساب الذكي
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.6rem;
+                      font-size: 0.82rem;
+                      color: var(--muted);
+                    "
+                  >
+                    <span style="color: var(--green-l)">✓</span> ربط النظام المحاسبي
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.6rem;
+                      font-size: 0.82rem;
+                      color: var(--muted);
+                    "
+                  >
+                    <span style="color: var(--green-l)">✓</span> نظام تسجيل وتوثيق المستخدمين
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.6rem;
+                      font-size: 0.82rem;
+                      color: var(--muted);
+                    "
+                  >
+                    <span style="color: var(--green-l)">✓</span> لوحة التسويق والرسائل الجماعية
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.6rem;
+                      font-size: 0.82rem;
+                      color: var(--muted);
+                    "
+                  >
+                    <span style="color: var(--green-l)">✓</span> نظام الشحن والتتبع بـ QR
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.6rem;
+                      font-size: 0.82rem;
+                      color: var(--muted);
+                    "
+                  >
+                    <span style="color: var(--green-l)">✓</span> تطبيق المندوب
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.6rem;
+                      font-size: 0.82rem;
+                      color: var(--muted);
+                    "
+                  >
+                    <span style="color: var(--green-l)">✓</span> لوحة الإدارة الشاملة
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.6rem;
+                      font-size: 0.82rem;
+                      color: var(--muted);
+                    "
+                  >
+                    <span style="color: var(--green-l)">✓</span> بنية قابلة للتوسع (SaaS-ready)
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.6rem;
+                      font-size: 0.82rem;
+                      color: var(--muted);
+                    "
+                  >
+                    <span style="color: var(--green-l)">✓</span> دعم فني لمدة شهر بعد التسليم
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment plan -->
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 1rem;
+              margin-bottom: 2rem;
+            "
+            class="three-col"
+          >
+            <div
+              class="card"
+              style="padding: 1.5rem; text-align: center; border-color: rgba(22, 163, 74, 0.2)"
+            >
+              <div style="font-size: 1.5rem; margin-bottom: 0.5rem">1️⃣</div>
+              <div style="font-size: 0.78rem; color: var(--muted); margin-bottom: 0.4rem">
+                الدفعة الأولى — عند البدء
+              </div>
+              <div class="bebas" style="font-size: 2.2rem; color: var(--green-l); line-height: 1">
+                $1500
+              </div>
+              <div style="font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem">
+                لبدء التنفيذ الفوري
+              </div>
+            </div>
+
+            <div
+              class="card"
+              style="padding: 1.5rem; text-align: center; border-color: rgba(37, 99, 235, 0.2)"
+            >
+              <div style="font-size: 1.5rem; margin-bottom: 0.5rem">2️⃣</div>
+              <div style="font-size: 0.78rem; color: var(--muted); margin-bottom: 0.4rem">
+                الدفعة الثانية — الشهر الثاني
+              </div>
+              <div class="bebas" style="font-size: 2.2rem; color: var(--blue-l); line-height: 1">
+                $1500
+              </div>
+              <div style="font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem">
+                عند تسليم النماذج الأولية
+              </div>
+            </div>
+
+            <div
+              class="card"
+              style="padding: 1.5rem; text-align: center; border-color: rgba(124, 58, 237, 0.2)"
+            >
+              <div style="font-size: 1.5rem; margin-bottom: 0.5rem">3️⃣</div>
+              <div style="font-size: 0.78rem; color: var(--muted); margin-bottom: 0.4rem">
+                الدفعة الأخيرة — التسليم
+              </div>
+              <div class="bebas" style="font-size: 2.2rem; color: var(--purple-l); line-height: 1">
+                $500
+              </div>
+              <div style="font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem">
+                عند التسليم النهائي
+              </div>
+            </div>
+          </div>
+
+          <!-- Note -->
+          <div
+            style="
+              background: rgba(202, 138, 4, 0.06);
+              border: 1px solid rgba(253, 224, 71, 0.15);
+              border-radius: 12px;
+              padding: 1.25rem 1.5rem;
+              display: flex;
+              align-items: flex-start;
+              gap: 0.75rem;
+            "
+          >
+            <span style="font-size: 1.2rem; flex-shrink: 0">💡</span>
+            <div style="font-size: 0.83rem; color: var(--muted); line-height: 1.75">
+              <span style="color: var(--yellow-l); font-weight: 700">ملاحظة: </span>
+              السعر المذكور يشمل المرحلة الأولى كاملة. المرحلتان الثانية والثالثة (المتجر الإلكتروني
+              والمحفظة المالية) يتم التسعير عليهما بشكل منفصل بعد الانتهاء من المرحلة الأولى وتقييم
+              النتائج.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ FOOTER -->
+    <footer style="background: var(--bg); border-top: 1px solid var(--border); padding: 4rem 2rem">
+      <div style="max-width: 1280px; margin: 0 auto">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 1rem">
+            <div
+              style="
+                width: 56px;
+                height: 56px;
+                background: linear-gradient(135deg, var(--blue), var(--teal));
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.6rem;
+              "
+            >
+              ⚙️
+            </div>
+            <div>
+              <div style="font-weight: 900; font-size: 1.2rem">AUTOPARTS PLATFORM</div>
+              <div
+                class="mono"
+                style="font-size: 0.62rem; color: var(--muted); letter-spacing: 0.1em"
+              >
+                INTEGRATED DIGITAL ECOSYSTEM — PROPOSAL v1.0 — 2025
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center">
+            <div style="text-align: center">
+              <div class="bebas" style="font-size: 1.9rem; color: var(--blue-l)">10</div>
+              <div style="font-size: 0.72rem; color: var(--muted)">وحدات</div>
+            </div>
+            <div style="text-align: center">
+              <div class="bebas" style="font-size: 1.9rem; color: var(--teal-l)">3</div>
+              <div style="font-size: 0.72rem; color: var(--muted)">مراحل</div>
+            </div>
+            <div style="text-align: center">
+              <div class="bebas" style="font-size: 1.9rem; color: var(--orange-l)">5</div>
+              <div style="font-size: 0.72rem; color: var(--muted)">أنواع مستخدمين</div>
+            </div>
+            <div style="text-align: center">
+              <div class="bebas" style="font-size: 1.9rem; color: var(--green-l)">10+</div>
+              <div style="font-size: 0.72rem; color: var(--muted)">شهور تنفيذ</div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="
+            border-top: 1px solid var(--border);
+            padding-top: 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+          "
+        >
+          <div class="mono" style="font-size: 0.7rem; color: var(--muted)">
+            © 2025 — System Proposal — All Rights Reserved
+          </div>
+          <div style="display: flex; gap: 0.75rem">
+            <span class="tag t-blue" style="font-size: 0.68rem">CONFIDENTIAL</span>
+            <span class="tag t-green" style="font-size: 0.68rem">SCALABLE ARCHITECTURE</span>
+            <span class="tag t-purple" style="font-size: 0.68rem">v1.0</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.style.opacity = "1";
+              e.target.style.transform = "translateY(0)";
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+
+      document.querySelectorAll(".card, .stat, .tl-item").forEach((el) => {
+        el.style.transition = "opacity .55s ease, transform .55s ease";
+        io.observe(el);
+      });
+    </script>
+  </body>
+</html>
